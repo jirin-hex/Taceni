@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("taceni-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2712%27 fill=%27%237775FF%27/%3E%3Ccircle cx=%2722%27 cy=%2710%27 r=%273%27 fill=%27%23F04452%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Taceni — leave the words, keep your anonymity</title>
+<meta name="description" content="Send an anonymous message. No account required.">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body class="min-h-screen">
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="dust" id="dust" aria-hidden="true"></div>
+
+<main id="stage" class="relative z-10 mx-auto grid min-h-screen max-w-7xl grid-cols-1 content-start gap-x-10 px-5 pb-12 pt-5 sm:px-10 lg:grid-cols-12">
+  <header class="col-span-full flex items-center justify-between">
+    <span class="wordmark">taceni<b>.</b></span>
+    <button class="icon-btn" data-theme-toggle aria-label="Toggle light and dark theme"><i data-lucide="moon" class="i-moon w-5 h-5"></i><i data-lucide="sun" class="i-sun w-5 h-5"></i></button>
+  </header>
+
+  <section id="hero" class="mt-10 self-center lg:col-span-7 lg:mt-0 lg:pr-6">
+    <h1 class="serif text-[clamp(3.2rem,9.5vw,8.2rem)] leading-[.92] tracking-tight">
+      <span class="block" data-line>Say what</span>
+      <span class="block pl-[8%]" data-line>you couldn’t</span>
+      <span class="block italic grad-text" data-line>say.</span>
+    </h1>
+    <p class="mt-7 max-w-sm text-[0.95rem] leading-relaxed text-tx2" data-line>Write a note, attach a picture, a voice or a file, and leave it here. Whoever opens this link will read it. They won’t know it was you.</p>
+  </section>
+
+  <section id="sheet" class="mt-10 w-full max-w-[480px] justify-self-center lg:col-span-5 lg:mt-24 lg:justify-self-end">
+    <form id="form" class="sheet p-5 sm:p-7" novalidate>
+      <div class="mb-2 flex items-baseline justify-between text-xs text-tx3">
+        <label for="msg" class="font-semibold text-tx2">Your note</label>
+        <span id="count" aria-live="off">0</span>
+      </div>
+      <textarea id="msg" class="ruled" rows="6" placeholder="Start anywhere…" autocomplete="off"></textarea>
+
+      <div id="dock" class="drop mt-5 p-3">
+        <input id="file" type="file" class="sr-only" multiple accept="image/jpeg,image/png,video/mp4,video/quicktime,application/pdf,audio/mpeg">
+        <button type="button" id="pick" class="flex w-full items-center gap-3 rounded-lg p-1 text-left">
+          <span class="grid h-10 w-10 flex-none place-items-center rounded-full border border-line text-cyan"><i data-lucide="paperclip" class="h-4 w-4"></i></span>
+          <span class="text-sm"><b class="block font-semibold">Add media</b><span class="text-xs text-tx3">JPEG, PNG, MP4, MOV, PDF or MP3. Up to 5 files, 25 MB each.</span></span>
+        </button>
+        <ul id="chips" class="mt-2 grid gap-2 empty:hidden"></ul>
+      </div>
+
+      <p id="err" role="alert" class="mt-3 min-h-[1.25rem] text-sm text-crimson"></p>
+
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="grid gap-1.5"><span class="badge">ANONYMOUS SUBMISSION</span><span class="pl-[14px] text-[.68rem] font-semibold tracking-[.12em] text-tx3">NO ACCOUNT REQUIRED</span></div>
+        <button id="send" type="submit" class="btn-seal" data-magnetic><span id="send-label">Seal and send</span><i data-lucide="send" class="h-4 w-4"></i></button>
+      </div>
+    </form>
+  </section>
+</main>
+
+<!-- Sealed envelope + receipt -->
+<div id="receipt" class="fixed inset-0 z-50 hidden items-center justify-center overflow-y-auto bg-bg/90 p-4 backdrop-blur-md" style="background:color-mix(in srgb,var(--bg) 90%,transparent)" role="dialog" aria-modal="true" aria-label="Message receipt">
+  <div id="sweep" class="sweep"></div>
+  <svg id="env" class="absolute w-[min(78vw,320px)]" viewBox="0 0 320 220" aria-hidden="true">
+    <rect x="10" y="20" width="300" height="190" rx="10" fill="var(--surf2)" stroke="var(--line)"/>
+    <path d="M10 200 L130 110 M310 200 L190 110" stroke="var(--line)" fill="none"/>
+    <polygon id="flap" points="10,20 160,130 310,20" fill="var(--surf)" stroke="var(--accent)" stroke-linejoin="round"/>
+    <g id="seal"><circle cx="160" cy="124" r="20" fill="var(--red)"/><text x="160" y="132" text-anchor="middle" font-family="Instrument Serif,serif" font-size="24" fill="#fff">t</text></g>
+  </svg>
+  <article id="letter" class="letter relative my-auto w-full max-w-[480px] p-6 opacity-0 sm:p-8">
+    <div class="flex items-center justify-between"><span class="wordmark">taceni<b>.</b></span><span class="badge">SEALED</span></div>
+    <p id="r-text" class="serif mt-6 whitespace-pre-wrap break-words text-[1.7rem] leading-[1.2]"></p>
+    <ul id="r-files" class="mt-5 grid grid-cols-2 gap-2 empty:hidden"></ul>
+    <p class="mt-6 border-t border-line pt-4 text-xs text-tx3">Received <time id="r-time" class="font-semibold text-tx2"></time></p>
+    <div class="mt-5 flex flex-wrap gap-2">
+      <button class="btn-ghost" id="x45"><i data-lucide="image-down" class="h-4 w-4"></i>Save 4:5</button>
+      <button class="btn-ghost" id="x916"><i data-lucide="smartphone" class="h-4 w-4"></i>Save story 9:16</button>
+      <button class="btn-ghost" id="again"><i data-lucide="rotate-ccw" class="h-4 w-4"></i>Send another</button>
+    </div>
+    <p id="r-note" class="mt-4 text-xs text-tx3">This receipt disappears in <b id="r-sec">10</b>s. You won’t be able to open it again.</p>
+    <div class="absolute inset-x-6 bottom-0 h-[2px] overflow-hidden rounded bg-line"><div id="r-bar" class="h-full origin-left" style="background:linear-gradient(90deg,var(--accent),var(--cyan))"></div></div>
+  </article>
+</div>
+
+<script src="vendor/gsap.min.js"></script><script src="vendor/lucide.min.js"></script><script src="vendor/html-to-image.js"></script>
+<script type="module" src="js/sender.js"></script>
+</body>
+</html>

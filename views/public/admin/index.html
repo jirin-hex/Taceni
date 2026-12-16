@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("taceni-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2712%27 fill=%27%237775FF%27/%3E%3Ccircle cx=%2722%27 cy=%2710%27 r=%273%27 fill=%27%23F04452%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<title>Taceni — collection</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../css/app.css">
+</head>
+<body class="min-h-screen">
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="relative z-10 mx-auto max-w-7xl px-5 pb-20 pt-5 sm:px-10">
+  <header class="flex items-center justify-between">
+    <span class="wordmark">taceni<b>.</b></span>
+    <div class="flex items-center gap-2">
+      <button id="refresh" class="icon-btn" aria-label="Refresh messages"><i data-lucide="refresh-cw" class="h-4 w-4"></i></button>
+      <button class="icon-btn" data-theme-toggle aria-label="Toggle light and dark theme"><i data-lucide="moon" class="i-moon h-5 w-5"></i><i data-lucide="sun" class="i-sun h-5 w-5"></i></button>
+      <button id="logout" class="btn-ghost"><i data-lucide="log-out" class="h-4 w-4"></i>Log out</button>
+    </div>
+  </header>
+
+  <section class="mt-12 flex flex-wrap items-end justify-between gap-6 sm:mt-16" id="top">
+    <div>
+      <h1 class="serif text-[clamp(3rem,9vw,7.5rem)] leading-[.9]"><span id="n-total">–</span> <span class="italic text-tx2">anonymous</span><br>notes</h1>
+      <p id="stats" class="mt-4 text-sm text-tx2"></p>
+    </div>
+    <nav id="tabs" class="flex gap-6 text-sm" aria-label="Filter notes">
+      <button class="tab" data-f="all" aria-pressed="true">All</button>
+      <button class="tab" data-f="unread" aria-pressed="false">Unread</button>
+      <button class="tab" data-f="read" aria-pressed="false">Read</button>
+    </nav>
+  </section>
+
+  <p id="banner" role="alert" class="mt-6 hidden rounded-xl border px-4 py-3 text-sm text-crimson" style="border-color:color-mix(in srgb,var(--red) 40%,transparent)"></p>
+  <div id="loading" class="mt-14 flex items-center gap-3 text-sm text-tx2"><span class="spin"></span>Gathering notes…</div>
+  <section id="empty" class="mt-20 hidden max-w-md">
+    <div class="mb-6 h-16 w-16 rounded-full" id="orb" style="background:radial-gradient(circle at 30% 30%,var(--cyan),var(--accent) 60%,transparent 72%)"></div>
+    <p class="serif text-4xl leading-tight">Nothing here yet.</p>
+    <p class="mt-3 text-sm text-tx2">Notes appear when someone sends one through your link.</p>
+  </section>
+  <section id="grid" class="mt-12 columns-1 gap-5 md:columns-2 2xl:columns-3" aria-live="polite"></section>
+</div>
+
+<!-- reading room -->
+<div id="reader" class="fixed inset-0 z-40 hidden" role="dialog" aria-modal="true" aria-label="Note">
+  <div id="r-back" class="absolute inset-0" style="background:rgba(5,6,10,.6);backdrop-filter:blur(6px)"></div>
+  <aside id="r-panel" class="panel absolute right-0 top-0 h-full w-full max-w-3xl overflow-y-auto p-5 sm:p-10">
+    <div class="flex items-center justify-between">
+      <button id="r-close" class="btn-ghost"><i data-lucide="arrow-left" class="h-4 w-4"></i>All notes</button>
+      <button id="r-del" class="btn-ghost hover:!border-crimson hover:!text-crimson"><i data-lucide="trash-2" class="h-4 w-4"></i>Delete</button>
+    </div>
+    <div id="r-body" class="mt-10"></div>
+  </aside>
+</div>
+
+<!-- delete confirmation -->
+<div id="confirm" class="fixed inset-0 z-50 hidden items-center justify-center p-5" role="alertdialog" aria-modal="true" aria-labelledby="c-title">
+  <div id="c-back" class="absolute inset-0" style="background:rgba(5,6,10,.7);backdrop-filter:blur(6px)"></div>
+  <div id="c-box" class="modal relative w-full max-w-md p-7">
+    <p id="c-title" class="serif text-3xl leading-tight">Delete this note?</p>
+    <p class="mt-3 text-sm text-tx2">It and its attachments will be removed for good. This can’t be undone.</p>
+    <p id="c-err" class="mt-3 hidden text-sm text-crimson"></p>
+    <div class="mt-7 flex justify-end gap-3">
+      <button id="c-no" class="btn-ghost">Keep it</button>
+      <button id="c-yes" class="btn-danger"><span id="c-l">Delete note</span></button>
+    </div>
+  </div>
+</div>
+<script src="../vendor/gsap.min.js"></script><script src="../vendor/lucide.min.js"></script><script src="../vendor/html-to-image.js"></script>
+<script type="module" src="../js/admin.js"></script>
+</body>
+</html>
