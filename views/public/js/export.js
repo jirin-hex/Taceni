@@ -70,8 +70,24 @@ export async function exportCard(msg, ratio = '4:5') {
     const node = wrap.firstElementChild;
     const img = node.querySelector('img'); if (img) await img.decode().catch(() => {});
     let url;
-    try { url = await window.htmlToImage.toPng(node, { pixelRatio: 1, cacheBust: true }); }
-    catch (_) { url = await window.htmlToImage.toPng(node, { pixelRatio: 1, skipFonts: true }); }
+    try {
+    url = await window.htmlToImage.toPng(node, {
+        pixelRatio: 1,
+        cacheBust: true
+    });
+} catch (firstError) {
+    console.error('First export attempt failed:', firstError);
+
+    try {
+        url = await window.htmlToImage.toPng(node, {
+            pixelRatio: 1,
+            skipFonts: true
+        });
+    } catch (secondError) {
+        console.error('Second export attempt failed:', secondError);
+        throw secondError;
+    }
+}
     const a = document.createElement('a');
     a.href = url; a.download = `taceni-${ratio.replace(':', 'x')}.png`;
     document.body.appendChild(a); a.click(); a.remove();
